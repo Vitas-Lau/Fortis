@@ -3,6 +3,7 @@ import re
 
 from .config import settings
 from . import vectorstore
+from . import threat_enrichment
 
 SYSTEM_PERSONA = """You are Fortis, a senior cybersecurity consultant AI. You help clients \
 with security work: reviewing documents, configurations, code, and logs; explaining \
@@ -213,6 +214,20 @@ def build_context_block(engagement_id: str, query: str) -> str:
             version = meta.get("version")
             suffix = f" ({version})" if version else ""
             parts.append(f"[{tag}{suffix}] {h['text']}")
+
+    # Deterministic threat-intel enrichment. Only appended when the retrieved
+    # material or the question actually contains an indicator, so a query with
+    # no IOCs produces a byte-identical context block to before.
+    try:
+        scan_text = query + "\n" + "\n".join(h.get("text", "") for h in user_hits)
+        iocs = threat_enrichment.extract_iocs(scan_text)
+        if threat_enrichment.has_iocs(iocs):
+            enrichment = threat_enrichment.enrich_text(scan_text)
+            block = threat_enrichment.format_context_block(enrichment)
+            if block:
+                parts.append("\n" + block)
+    except Exception:  # enrichment must never break retrieval
+        pass
 
     return "\n\n".join(parts)
 

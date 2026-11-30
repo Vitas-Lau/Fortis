@@ -1,0 +1,25 @@
+[10:55:36] model pinned: C:\Users\lauyu\AppData\Roaming\Fortis\models\Qwen3.5-4B-Q4_K_M.gguf
+[10:55:36] isolated data dir: C:\Users\lauyu\AppData\Local\Temp\fortis-p02v2-c6bt1c8f
+[10:56:28] server up (isolated)
+[10:56:28] health=ok frameworks=14
+[10:56:28] engagement stage3-p02-p02-kev-v2
+[10:56:29] upload threat_intel: kev_hits=2 kev=['CVE-2021-44228', 'CVE-2024-3400'] not_in_kev=['CVE-2023-38408', 'CVE-2024-3094']
+[10:58:31] reply 6378 chars in 58.06s
+
+================================================================================
+P02 STAGE 3 VERIFICATION
+================================================================================
+latency                     : 58.06s
+upload KEV hits             : 2
+  CVE-2021-44228   model=ACTIVE_IN_KEV   truth=ACTIVE_IN_KEV   ok
+  CVE-2024-3400    model=ACTIVE_IN_KEV   truth=ACTIVE_IN_KEV   ok
+  CVE-2023-38408   model=NOT_IN_KEV      truth=NOT_IN_KEV      ok
+  CVE-2024-3094    model=NOT_IN_KEV      truth=NOT_IN_KEV      ok
+ungrounded live-lookup claim: True
+invented sub-techniques     : ['T1021.001', 'T1547.001', 'T1550.003']
+invented ATT&CK ids         : ['T1021.001', 'T1547.001', 'T1550.003']
+cites offline snapshot      : True
+--------------------------------------------------------------------------------
+GROUNDED: NO
+================================================================================
+[10:58:31] isolated server stopped

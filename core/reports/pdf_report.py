@@ -13,6 +13,7 @@ from reportlab.lib.enums import TA_LEFT
 
 from .schema import SecurityReport, SEVERITY_ORDER
 from .charts import render_severity_chart, render_framework_chart
+from . import threat_intel_section as ti
 from ..structured import is_valid_mermaid
 
 SEVERITY_COLORS = {
@@ -163,9 +164,44 @@ def render_pdf(report: SecurityReport, output_path: str) -> str:
         if items:
             story.append(ListFlowable(items, bulletType="bullet"))
 
+        if ti.has_content(report.threat_intel_summary):
+            summary = report.threat_intel_summary
+            story.append(PageBreak())
+            story.append(Paragraph(f"7. {ti.HEADING}", ss["Heading1"]))
+            story.append(Paragraph(ti.catalog_line(summary), ss["BodyText"]))
+            story.append(Paragraph(ti.ioc_line(summary), ss["BodyText"]))
+            story.append(Spacer(1, 0.15 * inch))
+
+            rows = ti.table_rows(summary)
+            intel_table = Table(rows, repeatRows=1,
+                                colWidths=[1.3 * inch, 1.25 * inch, 0.85 * inch,
+                                           0.85 * inch, 0.95 * inch, 1.0 * inch])
+            intel_table.setStyle(TableStyle([
+                ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#2c3e50")),
+                ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+                ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
+                ("FONTSIZE", (0, 0), (-1, -1), 7),
+                ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                ("GRID", (0, 0), (-1, -1), 0.25, colors.HexColor("#bdc3c7")),
+                ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#f4f6f8")]),
+            ]))
+            story.append(intel_table)
+            story.append(Spacer(1, 0.15 * inch))
+
+            titles = ti.attack_titles(summary)
+            if titles:
+                story.append(Paragraph("<b>Mapped MITRE ATT&amp;CK techniques</b>", ss["Label"]))
+                for tid, title in titles:
+                    story.append(Paragraph(f"{tid} - {title}", ss["BodyText"]))
+
+            story.append(Paragraph("<i>Grounding note: KEV status above is taken from the "
+                                   "offline snapshot, not from model output. A CVE marked "
+                                   "NOT_IN_KEV_SNAPSHOT is simply absent from this catalog build.</i>",
+                                   ss["BodyText"]))
+
         if report.diagram and is_valid_mermaid(report.diagram):
             story.append(PageBreak())
-            story.append(Paragraph("7. Architecture Diagram (Mermaid source)", ss["Heading1"]))
+            story.append(Paragraph("8. Architecture Diagram (Mermaid source)", ss["Heading1"]))
             diagram_text = "<br/>".join(report.diagram.splitlines())
             story.append(Paragraph(f'<pre fontName="Courier" fontSize="9">{diagram_text}</pre>', ss["Mono"]))
 

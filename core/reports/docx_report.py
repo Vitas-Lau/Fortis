@@ -7,6 +7,7 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 
 from .schema import SecurityReport, SEVERITY_ORDER
 from .charts import render_severity_chart, render_framework_chart
+from . import threat_intel_section as ti
 from ..structured import is_valid_mermaid
 
 SEVERITY_COLORS = {
@@ -130,9 +131,37 @@ def render_docx(report: SecurityReport, output_path: str) -> str:
     for rec in report.recommendations_summary:
         doc.add_paragraph(rec, style="List Bullet")
 
+    if ti.has_content(report.threat_intel_summary):
+        summary = report.threat_intel_summary
+        doc.add_page_break()
+        doc.add_heading(f"7. {ti.HEADING}", level=1)
+        doc.add_paragraph(ti.catalog_line(summary))
+        doc.add_paragraph(ti.ioc_line(summary))
+
+        rows = ti.table_rows(summary)
+        table = doc.add_table(rows=len(rows), cols=len(rows[0]))
+        table.style = "Table Grid"
+        for r, values in enumerate(rows):
+            for c, value in enumerate(values):
+                cell = table.cell(r, c)
+                cell.text = value
+                if r == 0:
+                    for run in cell.paragraphs[0].runs:
+                        run.bold = True
+                        run.font.size = Pt(9)
+                else:
+                    for run in cell.paragraphs[0].runs:
+                        run.font.size = Pt(8)
+
+        doc.add_paragraph()
+        doc.add_paragraph("Grounding note: KEV status above is taken from the offline "
+                          "snapshot, not from model output. A CVE marked "
+                          "NOT_IN_KEV_SNAPSHOT is simply absent from this catalog build.",
+                          style="Intense Quote")
+
     if report.diagram and is_valid_mermaid(report.diagram):
         doc.add_page_break()
-        doc.add_heading("7. Architecture Diagram (Mermaid source)", level=1)
+        doc.add_heading("8. Architecture Diagram (Mermaid source)", level=1)
         for line in report.diagram.splitlines():
             p = doc.add_paragraph(line)
             p.style = "No Spacing"

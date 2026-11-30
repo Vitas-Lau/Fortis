@@ -16,6 +16,20 @@ class Finding(BaseModel):
     remediation: str
 
 
+class ThreatIntelSummary(BaseModel):
+    """Deterministic offline enrichment attached to a report.
+
+    Computed from the engagement's own document chunks, never from the LLM, so a
+    report cannot claim KEV status the snapshot does not support.
+    """
+    catalog_version: Optional[str] = None
+    date_released: Optional[str] = None
+    ioc_counts: Dict[str, int] = Field(default_factory=dict)
+    kev_count: int = 0
+    not_in_kev_count: int = 0
+    cves: List[Dict] = Field(default_factory=list, description="Per-CVE KEV status and ATT&CK mapping")
+
+
 class SecurityReport(BaseModel):
     title: str
     client_context: str = Field(description="One-paragraph summary of what was reviewed")
@@ -25,6 +39,10 @@ class SecurityReport(BaseModel):
     overall_risk_rating: SeverityLevel
     recommendations_summary: List[str]
     diagram: Optional[str] = Field(default=None, description="Optional mermaid flowchart source describing the client architecture or data flow")
+    threat_intel_summary: Optional[ThreatIntelSummary] = Field(
+        default=None,
+        description="Offline CISA KEV / ATT&CK enrichment; None when no IOC was found",
+    )
 
 SEVERITY_ORDER = ["Critical", "High", "Medium", "Low", "Informational"]
 

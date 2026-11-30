@@ -26,9 +26,10 @@ import logging
 from typing import List, Dict, Tuple
 
 from . import vectorstore, store, progress
+from . import threat_enrichment
 from .config import settings
 from engine import chat
-from .reports.schema import SecurityReport
+from .reports.schema import SecurityReport, ThreatIntelSummary
 from .token_utils import count_tokens
 from .structured import is_valid_mermaid
 
@@ -333,12 +334,55 @@ async def _generate_map_reduce(engagement_id: str, focus_instructions: str) -> S
 
 # ---- Entry point ----------------------------------------------------------
 
+def _threat_intel_summary(engagement_id: str):
+    """Aggregate deterministic IOC/KEV enrichment across the engagement's chunks.
+
+    Returns None when nothing indicator-like was found, so reports that contain
+    no IOCs keep the exact schema they had before this feature existed.
+    """
+    filenames = vectorstore.list_engagement_files(engagement_id)
+    if not filenames:
+        return None
+
+    texts: List[str] = []
+    for filename in filenames:
+        texts.extend(vectorstore.get_document_chunks(engagement_id, filename))
+    combined = "\n".join(texts)
+    if not combined.strip():
+        return None
+
+    iocs = threat_enrichment.extract_iocs(combined)
+    if not threat_enrichment.has_iocs(iocs):
+        return None
+
+    enriched = threat_enrichment.enrich_cves(iocs["cves"])
+    catalog = threat_enrichment.load_kev_catalog()
+    return ThreatIntelSummary(
+        catalog_version=catalog.get("catalogVersion"),
+        date_released=catalog.get("dateReleased"),
+        ioc_counts=threat_enrichment.count_iocs(iocs),
+        kev_count=sum(1 for c in enriched if c["kev_status"] == "ACTIVE_IN_KEV"),
+        not_in_kev_count=sum(1 for c in enriched if c["kev_status"] == "NOT_IN_KEV_SNAPSHOT"),
+        cves=enriched,
+    )
+
+
 async def generate_security_report(engagement_id: str, focus_instructions: str = "") -> SecurityReport:
     try:
         report = await _generate_security_report_inner(engagement_id, focus_instructions)
     except Exception:
         progress.fail()
         raise
+
+    # Deterministic enrichment, computed from the engagement's own chunks rather
+    # than from the model, so KEV status in a report is always snapshot-backed.
+    try:
+        summary = _threat_intel_summary(engagement_id)
+        if summary is not None:
+            report.threat_intel_summary = summary
+    except Exception:
+        logger.exception("Threat-intel enrichment failed; report left without it")
+
     progress.finish()
     return report
 

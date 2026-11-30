@@ -6,7 +6,7 @@ from fastapi import APIRouter, UploadFile, File, Form, HTTPException
 
 from ..config import settings
 from ..ingestion import extract_text, chunk_text_enriched
-from .. import vectorstore, store
+from .. import vectorstore, store, threat_enrichment
 
 router = APIRouter(prefix="/upload", tags=["upload"])
 
@@ -62,11 +62,25 @@ async def upload_file(
     chunks = chunk_text_enriched(text, display_name)
     n_added = vectorstore.add_user_document_chunks(engagement_id, display_name, chunks)
 
+    # Additive only: existing keys are untouched so every current caller and
+    # test keeps working. Deterministic, offline, no LLM involvement.
+    intel = threat_enrichment.enrich_text(text)
+
     return {
         "filename": display_name,
         "chunks_indexed": n_added,
         "characters_extracted": len(text),
         "engagement_id": engagement_id,
+        "threat_intel": {
+            "ioc_counts": intel["counts"],
+            "cve_count": len(intel["cves"]),
+            "kev_hits": intel["kev_hits"],
+            "kev_cves": [c["cve_id"] for c in intel["cves"]
+                         if c["kev_status"] == "ACTIVE_IN_KEV"],
+            "not_in_kev_cves": [c["cve_id"] for c in intel["cves"]
+                                if c["kev_status"] == "NOT_IN_KEV_SNAPSHOT"],
+            "catalog_version": intel["catalog_version"],
+        },
     }
 
 

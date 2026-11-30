@@ -9,6 +9,7 @@ from pptx.enum.text import PP_ALIGN
 
 from .schema import SecurityReport, SEVERITY_ORDER
 from .charts import render_severity_chart
+from . import threat_intel_section as ti
 from ..structured import is_valid_mermaid
 
 SEVERITY_COLORS = {
@@ -205,6 +206,35 @@ def render_pptx(report: SecurityReport, output_path: str) -> str:
                 row.cells[3].text = fw_text
 
         _add_bullet_slide(prs, "Recommendations", report.recommendations_summary)
+
+        if ti.has_content(report.threat_intel_summary):
+            summary = report.threat_intel_summary
+            rows = ti.table_rows(summary)
+            slide = prs.slides.add_slide(prs.slide_layouts[5])
+            slide.shapes.title.text = "Threat Intelligence & IOC Summary"
+            n_rows, n_cols = len(rows), len(rows[0])
+            shape = slide.shapes.add_table(n_rows, n_cols, Inches(0.3), Inches(1.25),
+                                           Inches(9.4), Inches(0.35 * n_rows))
+            table = shape.table
+            for r, values in enumerate(rows):
+                for c, value in enumerate(values):
+                    cell = table.cell(r, c)
+                    cell.text = value
+                    for p in cell.text_frame.paragraphs:
+                        for run in p.runs:
+                            run.font.size = Pt(8)
+                            if r == 0:
+                                run.font.bold = True
+
+            _add_bullet_slide(
+                prs,
+                "Threat Intel Basis",
+                [ti.catalog_line(summary), ti.ioc_line(summary),
+                 "KEV status is computed from the offline snapshot, not from model output.",
+                 "NOT_IN_KEV_SNAPSHOT means absent from this catalog build, not safe."]
+                + ([f"{tid} - {title}" for tid, title in ti.attack_titles(summary)][:6]
+                   or ["No ATT&CK technique mapped for these CVEs."]),
+            )
 
         if report.diagram and is_valid_mermaid(report.diagram):
             slide = prs.slides.add_slide(prs.slide_layouts[1])
