@@ -122,14 +122,27 @@ class Settings:
     rerank_min_ram_gb: float = _env_float("RERANK_MIN_RAM_GB", "8")
     bm25_rrf_k: int = _env_int("BM25_RRF_K", "60")
 
+    # ---- Citation & grounding verification ----
+    # "off"      = never inspect replies (zero overhead)
+    # "annotate" = append a deterministic audit footer when a defect is found
+    # "repair"   = one constrained LLM pass to correct flagged citations, then
+    #              re-audit and annotate any residue
+    citation_verifier_mode: str = os.getenv("FORTIS_CITATION_VERIFIER", "annotate")
+
 
 def _normalize_rag_level(value: str) -> str:
     value = (value or "").strip().lower()
     return value if value in ("basic", "standard", "full") else "standard"
 
 
+def _normalize_verifier_mode(value: str) -> str:
+    value = (value or "").strip().lower()
+    return value if value in ("off", "annotate", "repair") else "annotate"
+
+
 settings = Settings()
 settings.rag_level = _normalize_rag_level(settings.rag_level)
+settings.citation_verifier_mode = _normalize_verifier_mode(settings.citation_verifier_mode)
 
 for d in (settings.chroma_persist_dir, settings.upload_dir, settings.report_dir, settings.models_dir):
     os.makedirs(d, exist_ok=True)

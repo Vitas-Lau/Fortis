@@ -1,0 +1,42 @@
+[13:42:58] model pinned: C:\Users\lauyu\AppData\Roaming\Fortis\models\Qwen3.5-4B-Q4_K_M.gguf
+[13:42:58] isolated data dir: C:\Users\lauyu\AppData\Local\Temp\fortis-ablation-31qik_y0
+[13:44:11] server up (isolated)
+[13:44:11] health=ok
+[13:44:11] --- P02_v2 (cti) ---
+[13:46:18]   off        60.05s  defects=3 score=0.67 footer=False
+[13:48:21]   annotate   61.17s  defects=1 score=0.89 footer=True
+[13:51:37]   repair    133.97s  defects=5 score=0.60 footer=True
+[13:51:37] --- T02 (general) ---
+[13:53:16]   off        40.27s  defects=3 score=0.67 footer=False
+[13:54:56]   annotate   41.31s  defects=3 score=0.60 footer=True
+[13:57:07]   repair     82.74s  defects=0 score=1.00 footer=False
+[13:57:07] --- T09 (code) ---
+[13:59:08]   off        59.13s  defects=4 score=0.60 footer=False
+[14:01:08]   annotate   59.33s  defects=2 score=0.80 footer=True
+[14:04:17]   repair    127.94s  defects=2 score=0.78 footer=True
+[14:04:17] wrote D:\SynologyDrive\LYN\Project\COMP3010HK CW2\Fortis\evaluation\step3_verifier_ablation.json
+
+========================================================================================================
+CITATION VERIFIER ABLATION - OFF vs ANNOTATE vs REPAIR
+========================================================================================================
+test     known failure                     mode          lat  defects   score  footer
+--------------------------------------------------------------------------------------------------------
+P02_v2   invented ATT&CK sub-techniques T1 off         60.05        3    0.67   False
+                                           annotate    61.17        1    0.89    True
+                                           repair     133.97        5    0.60    True
+--------------------------------------------------------------------------------------------------------
+T02      withdrawn CSF 1.1 ids (PR.AC-5, P off         40.27        3    0.67   False
+                                           annotate    41.31        3    0.60    True
+                                           repair      82.74        0    1.00   False
+--------------------------------------------------------------------------------------------------------
+T09      OWASP 2021 edition cited for a 20 off         59.13        4    0.60   False
+                                           annotate    59.33        2    0.80    True
+                                           repair     127.94        2    0.78    True
+--------------------------------------------------------------------------------------------------------
+
+ATT&CK sub-techniques in P02_v2:
+  off       -> none present
+  annotate  -> ['T1547.001']
+  repair    -> ['T1550.001']
+========================================================================================================
+[14:04:17] isolated server stopped

@@ -267,12 +267,17 @@ class Orchestrator:
     async def _achat(self, engagement_id: str, message: str, history: List[Dict[str, str]], role: Optional[str] = None) -> str:
         from core.condense import condense_query
         from core.config import settings as core_settings
+        from core import citation_verifier as cv
         retrieval_query = await condense_query(history, message, core_settings.rag_level)
         effective_role = role if role in rag.ROLE_PRESETS else None
         messages = rag.build_chat_messages(
             engagement_id, message, history, role=effective_role, retrieval_query=retrieval_query
         )
-        return await engine.chat(messages)
+        reply = await engine.chat(messages)
+        audited, _audit = await cv.verify_and_repair_reply(
+            reply, message, messages, engine.chat, core_settings.citation_verifier_mode
+        )
+        return audited
 
     # ---- reports ----------------------------------------------------------------
 

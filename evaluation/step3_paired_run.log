@@ -1,0 +1,102 @@
+[14:05:30] model pinned: C:\Users\lauyu\AppData\Roaming\Fortis\models\Qwen3.5-4B-Q4_K_M.gguf
+[14:05:30] isolated data dir: C:\Users\lauyu\AppData\Local\Temp\fortis-paired-3z6ottqh
+[14:06:18] server up (isolated)
+[14:06:18] --- P02_v2 ---
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  44%|████▎     | 87/199 [00:00<00:00, 855.52it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1577.01it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+CUDA embedding model load failed (cuda); falling back to CPU
+Traceback (most recent call last):
+  File "D:\SynologyDrive\LYN\Project\COMP3010HK CW2\Fortis\core\embeddings.py", line 66, in _get_model
+    return _load_model(device)
+  File "D:\SynologyDrive\LYN\Project\COMP3010HK CW2\Fortis\core\embeddings.py", line 60, in _load_model
+    return SentenceTransformer(settings.embedding_model, device=device)
+  File "D:\SynologyDrive\LYN\Project\COMP3010HK CW2\Fortis\.venv\Lib\site-packages\sentence_transformers\util\decorators.py", line 46, in wrapper
+    return func(*args, **kwargs)
+  File "D:\SynologyDrive\LYN\Project\COMP3010HK CW2\Fortis\.venv\Lib\site-packages\sentence_transformers\sentence_transformer\model.py", line 207, in __init__
+    super().__init__(
+    ~~~~~~~~~~~~~~~~^
+        model_name_or_path=model_name_or_path,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<15 lines>...
+        default_prompt_name=default_prompt_name,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\SynologyDrive\LYN\Project\COMP3010HK CW2\Fortis\.venv\Lib\site-packages\sentence_transformers\base\model.py", line 325, in __init__
+    self.to(device)
+    ~~~~~~~^^^^^^^^
+  File "D:\SynologyDrive\LYN\Project\COMP3010HK CW2\Fortis\.venv\Lib\site-packages\sentence_transformers\base\model.py", line 1781, in to
+    result = super().to(*args, **kwargs)
+  File "D:\SynologyDrive\LYN\Project\COMP3010HK CW2\Fortis\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1392, in to
+    return self._apply(convert)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "D:\SynologyDrive\LYN\Project\COMP3010HK CW2\Fortis\.venv\Lib\site-packages\sentence_transformers\base\model.py", line 1809, in _apply
+    return super()._apply(*args, **kwargs)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\SynologyDrive\LYN\Project\COMP3010HK CW2\Fortis\.venv\Lib\site-packages\torch\nn\modules\module.py", line 933, in _apply
+    module._apply(fn)
+    ~~~~~~~~~~~~~^^^^
+  File "D:\SynologyDrive\LYN\Project\COMP3010HK CW2\Fortis\.venv\Lib\site-packages\torch\nn\modules\module.py", line 933, in _apply
+    module._apply(fn)
+    ~~~~~~~~~~~~~^^^^
+  File "D:\SynologyDrive\LYN\Project\COMP3010HK CW2\Fortis\.venv\Lib\site-packages\torch\nn\modules\module.py", line 933, in _apply
+    module._apply(fn)
+    ~~~~~~~~~~~~~^^^^
+  [Previous line repeated 1 more time]
+  File "D:\SynologyDrive\LYN\Project\COMP3010HK CW2\Fortis\.venv\Lib\site-packages\torch\nn\modules\module.py", line 966, in _apply
+    param_applied = fn(param)
+  File "D:\SynologyDrive\LYN\Project\COMP3010HK CW2\Fortis\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1374, in convert
+    return t.to(
+           ~~~~^
+        device,
+        ^^^^^^^
+        dtype if t.is_floating_point() or t.is_complex() else None,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        non_blocking,
+        ^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\SynologyDrive\LYN\Project\COMP3010HK CW2\Fortis\.venv\Lib\site-packages\torch\cuda\__init__.py", line 609, in _lazy_init
+    raise AssertionError("Torch not compiled with CUDA enabled")
+AssertionError: Torch not compiled with CUDA enabled
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  35%|███▍      | 69/199 [00:00<00:00, 661.71it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1621.23it/s]
+[llama-cpp-python] loaded bundled OpenMP runtime: D:\SynologyDrive\LYN\Project\COMP3010HK CW2\Fortis\.venv\Lib\site-packages\llama_cpp\lib\libomp140.x86_64.dll
+[llama-cpp-python].find_library: loaded library from D:\SynologyDrive\LYN\Project\COMP3010HK CW2\Fortis\.venv\Lib\site-packages\llama_cpp\lib\ggml-base.dll
+[llama-cpp-python].find_library: loaded library from D:\SynologyDrive\LYN\Project\COMP3010HK CW2\Fortis\.venv\Lib\site-packages\llama_cpp\lib\ggml.dll
+[llama-cpp-python].find_library: loaded library from D:\SynologyDrive\LYN\Project\COMP3010HK CW2\Fortis\.venv\Lib\site-packages\llama_cpp\lib\llama.dll
+[14:09:56]   off           0.0s defects=7 score=0.21
+[14:09:56]   annotate   0.0567s defects=7 score=0.21
+[14:09:57]   repair    66.7341s defects=1 score=0.88
+[14:09:57] --- T02 ---
+[14:12:09]   off           0.0s defects=7 score=0.50
+[14:12:09]   annotate     0.02s defects=7 score=0.50
+[14:12:09]   repair    35.1917s defects=2 score=0.75
+[14:12:09] --- T09 ---
+[14:15:15]   off           0.0s defects=6 score=0.40
+[14:15:15]   annotate   0.0178s defects=6 score=0.40
+[14:15:15]   repair    63.0732s defects=4 score=0.50
+
+================================================================================================
+PAIRED ABLATION - one generation, three modes (removes generation variance)
+================================================================================================
+test     mode         added_lat  defects   score  footer
+------------------------------------------------------------------------------------------------
+P02_v2   off                0.0        7    0.21   False
+P02_v2   annotate        0.0567        7    0.21    True
+P02_v2   repair         66.7341        1    0.88    True
+------------------------------------------------------------------------------------------------
+T02      off                0.0        7    0.50   False
+T02      annotate          0.02        7    0.50    True
+T02      repair         35.1917        2    0.75    True
+------------------------------------------------------------------------------------------------
+T09      off                0.0        6    0.40   False
+T09      annotate        0.0178        6    0.40    True
+T09      repair         63.0732        4    0.50    True
+------------------------------------------------------------------------------------------------
+
+ATT&CK sub-techniques present per mode:
+  off       -> ['T1059.001', 'T1059.004', 'T1105.001', 'T1133.001', 'T1190.001', 'T1190.002', 'T1550.003']
+  annotate  -> ['T1059.001', 'T1059.004', 'T1105.001', 'T1133.001', 'T1190.001', 'T1190.002', 'T1550.003']
+  repair    -> none
+================================================================================================
+[14:15:15] isolated server stopped

@@ -16,6 +16,15 @@ class Finding(BaseModel):
     remediation: str
 
 
+class CitationAuditSummary(BaseModel):
+    """Deterministic post-generation citation audit attached to a report."""
+    total_citations: int = 0
+    verified_citations: int = 0
+    groundedness_score: float = 1.0
+    passed: bool = True
+    defects: List[Dict] = Field(default_factory=list)
+
+
 class ThreatIntelSummary(BaseModel):
     """Deterministic offline enrichment attached to a report.
 
@@ -42,6 +51,10 @@ class SecurityReport(BaseModel):
     threat_intel_summary: Optional[ThreatIntelSummary] = Field(
         default=None,
         description="Offline CISA KEV / ATT&CK enrichment; None when no IOC was found",
+    )
+    citation_audit: Optional[CitationAuditSummary] = Field(
+        default=None,
+        description="Deterministic citation/grounding audit of the findings; None when not run",
     )
 
 SEVERITY_ORDER = ["Critical", "High", "Medium", "Low", "Informational"]

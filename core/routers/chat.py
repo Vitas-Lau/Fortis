@@ -5,6 +5,7 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 
 from .. import rag, store
+from .. import citation_verifier as cv
 from .. import report_intent as ri
 from ..config import settings
 from ..condense import condense_query
@@ -21,6 +22,9 @@ class ChatRequest(BaseModel):
     message: str
     history: Optional[List[Dict[str, str]]] = None
     role: Optional[str] = None
+    # Optional per-request override of settings.citation_verifier_mode, used by
+    # the OFF/ANNOTATE/REPAIR ablation. Absent -> global setting wins.
+    verifier_mode: Optional[str] = None
 
 
 def _require_engagement(engagement_id: str) -> None:
@@ -83,8 +87,22 @@ async def chat_endpoint(req: ChatRequest):
         return {"reply": reply}
     messages = rag.build_chat_messages(req.engagement_id, req.message, req.history, role=role, retrieval_query=retrieval_query)
     reply = await chat(messages)
-    await _persist_turn(req.engagement_id, req.message, reply)
-    return {"reply": reply}
+    effective_mode = req.verifier_mode or settings.citation_verifier_mode
+    audited_reply, audit = await cv.verify_and_repair_reply(
+        reply, req.message, messages, chat, effective_mode)
+    await _persist_turn(req.engagement_id, req.message, audited_reply)
+    # "reply" keeps its exact shape; the audit is purely additive.
+    payload: Dict = {"reply": audited_reply}
+    if effective_mode != "off" and audit.get("defects") is not None:
+        payload["citation_audit"] = {
+            "mode": audit.get("mode"),
+            "total_citations": audit.get("total_citations", 0),
+            "verified_citations": audit.get("verified_citations", 0),
+            "groundedness_score": audit.get("groundedness_score", 1.0),
+            "passed": audit.get("passed", True),
+            "defects": audit.get("defects", []),
+        }
+    return payload
 
 
 @router.post("/stream")
@@ -126,7 +144,19 @@ async def chat_stream_endpoint(req: ChatRequest):
         async for token in chat_stream(messages):
             acc.append(token)
             yield token
-        await _persist_turn(req.engagement_id, req.message, "".join(acc))
+        full = "".join(acc)
+        # Audit only after the whole answer exists, and stream the footer as
+        # extra trailing text so clean replies are byte-identical.
+        try:
+            if settings.citation_verifier_mode != "off":
+                audit = cv.audit_text(full, query=req.message)
+                footer = cv.format_audit_footer(audit)
+                if footer:
+                    yield "\n\n" + footer
+                    full = full + "\n\n" + footer
+        except Exception:
+            pass
+        await _persist_turn(req.engagement_id, req.message, full)
 
     return StreamingResponse(generator(), media_type="text/plain")
 

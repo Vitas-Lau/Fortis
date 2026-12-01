@@ -29,7 +29,7 @@ from . import vectorstore, store, progress
 from . import threat_enrichment
 from .config import settings
 from engine import chat
-from .reports.schema import SecurityReport, ThreatIntelSummary
+from .reports.schema import SecurityReport, ThreatIntelSummary, CitationAuditSummary
 from .token_utils import count_tokens
 from .structured import is_valid_mermaid
 
@@ -382,6 +382,15 @@ async def generate_security_report(engagement_id: str, focus_instructions: str =
             report.threat_intel_summary = summary
     except Exception:
         logger.exception("Threat-intel enrichment failed; report left without it")
+
+    # Deterministic citation audit of the findings themselves.
+    try:
+        from . import citation_verifier as cv
+
+        audit = cv.verify_report(report)
+        report.citation_audit = CitationAuditSummary(**audit)
+    except Exception:
+        logger.exception("Citation audit failed; report left without it")
 
     progress.finish()
     return report
