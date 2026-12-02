@@ -23,8 +23,9 @@ Loads every id and canonical title from all **14** `core/frameworks/*.json`
 corpora plus the KEV snapshot into a cached in-memory registry (mtime-aware,
 `encoding="utf-8"`, zero network).
 
-`audit_text()` detects **six** defect classes, not the five in the brief — the
-sixth separates a *wrong edition* from an *invention*, which changes the fix:
+`audit_text()` detects **five** defect classes, matching the brief. Invalid HK
+S17/G3 clauses are not a separate class: they are reported as `invented_id`,
+because a clause that does not exist in the shipped corpus is an invented id:
 
 | class | example caught |
 |---|---|
@@ -33,7 +34,10 @@ sixth separates a *wrong edition* from an *invention*, which changes the fix:
 | `mislabelled_title` | `A05:2025 (Broken Access Control)` and the bare `A05:2025 Broken Access Control` form |
 | `wrong_edition` | `A01:2021` when the query asks for OWASP 2025 |
 | `ungrounded_kev` | `CVE-2024-3094 ... Active in CISA KEV` when absent from the snapshot |
-| *(derived)* | withdrawn vs invented is decided by whether the id belongs to a known 1.1 family |
+
+Within `invented_id`, withdrawn-versus-invented wording is decided by whether the
+id belongs to a known CSF 1.1 family; that is a classification detail, not a sixth
+class.
 
 Scoring: `groundedness_score = verified / total`, `1.0` when there are no
 citations, `passed = not defects`.
@@ -161,7 +165,7 @@ left open, closed by the constrained repair pass.
 
 | file | change |
 |---|---|
-| `core/citation_verifier.py` | **new** — registry, 6-class audit, footer, repair agent, report audit |
+| `core/citation_verifier.py` | **new** — registry, 5-class audit, footer, repair agent, report audit |
 | `desktop/tests/test_citation_verifier.py` | **new** — 41 offline tests |
 | `core/config.py` | `citation_verifier_mode` + normaliser |
 | `core/routers/chat.py` | non-stream + stream verification; per-request mode override |

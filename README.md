@@ -8,9 +8,9 @@
 > - **Forked Public Repository:** [Vitas-Lau/Fortis](https://github.com/Vitas-Lau/Fortis) (forked from [kenobicjj/Fortis](https://github.com/kenobicjj/Fortis))
 > - **Technical Report:** `./report.pdf` *(10-section technical report + 500-word AI Engineering Reflection + AI Declaration; to be added upon final report submission)*
 > - **Demonstration Video (<=10 min):** `YouTube link to be embedded upon video upload`
-> - **Deployment & Troubleshooting Log:** [docs/troubleshooting\_log.md](https://www.google.com/search?q=.%2Fdocs%2Ftroubleshooting_log.md)
-> - **AI Usage Transparency & Evidence Portfolio:** [docs/ai\_evidence/README.md](https://www.google.com/search?q=.%2Fdocs%2Fai_evidence%2FREADME.md)
-> - **CI/CD Offline Regression:** [.github/workflows/ci.yml](https://www.google.com/search?q=.%2F.github%2Fworkflows%2Fci.yml) *(373 offline tests + automated offline benchmark on Python 3.13)*
+> - **Deployment & Troubleshooting Log:** [docs/troubleshooting_log.md](./docs/troubleshooting_log.md)
+> - **AI Usage Transparency & Evidence Portfolio:** [docs/ai_evidence/README.md](./docs/ai_evidence/README.md)
+> - **CI/CD Offline Regression:** [.github/workflows/ci.yml](./.github/workflows/ci.yml) *(373 offline tests + automated offline benchmark on Python 3.13)*
 
 A fully local, air-gap-capable cybersecurity advisory **desktop and headless server application** forked from [kenobicjj/Fortis](https://github.com/kenobicjj/Fortis) and systematically hardened, benchmarked, and enhanced for modern Security Operations Centre (SOC) and GRC workflows.
 
@@ -24,10 +24,10 @@ Upload any document (policy, firewall config, IAM policy, source code, SOC alert
 |---|---|---|
 | **Stage 1 - Deployment & Hardening** | Fixed Python 3.11-3.14 wheel bounds (`setup.ps1`/`setup.sh`), PowerShell `Invoke-Native` & exit-code handling, capability-based `llama_supports_gpu_offload()` CUDA marker verification, `conftest.py` test isolation, `--basetemp` ACL fix, and `requirements-lock.txt` (135 pins). | **239/239** baseline offline tests passing; verified GPU full offload (`llama-cpp-python 0.4.8+cu124`, `Qwen3.5-4B-Q4_K_M.gguf`, 2.74 GB). |
 | **Stage 2 - Baseline Validation** | Automated 19-row baseline benchmark across official lab docs, `RAG_LEVEL` (`basic`/`standard`/`full`), and HK/SOC probes (`evaluation/baseline_results.csv`, `evaluation/step2_3_weakness_inventory.md`). | Exposed **8/10** total chat tests (7/8 in Step 2.1) with citation/grounding defects, **0/12** HK coverage, and **4** fabricated KEV claims. |
-| **Enhancement 1 - Original Dataset** | Added verified Hong Kong DPO [S17 v8.2](https://www.govcert.gov.hk/doc/S17_EN.pdf) (47 controls) & [G3 v10.2](https://www.govcert.gov.hk/doc/G3_EN.pdf) (58 controls) corpora, UTF-8 loader fix, framework intent routing in `core/rag.py`, and 20-question HK SOC/GRC benchmark. | HK corpora: **0 -> 2 (105 controls)**; HK Recall@4 **0.611 -> 0.639**, Recall@8 **0.685 -> 0.694**; P01 gap closed (2 real clauses, 0 invented). |
+| **Enhancement 1 - Original Dataset** | Added verified Hong Kong DPO [S17 v8.2](https://www.govcert.gov.hk/doc/S17_EN.pdf) (47 controls) & [G3 v10.2](https://www.govcert.gov.hk/doc/G3_EN.pdf) (58 controls) corpora, UTF-8 loader fix, framework intent routing in `core/rag.py`, and 20-question HK SOC/GRC benchmark. | HK corpora: **0 -> 2 (105 controls)**; HK Recall@4 **0.611 -> 0.639**, Recall@8 **0.685 -> 0.694** (routing OFF -> ON); P01 gap closed (2 real clauses, 0 invented). |
 | **Enhancement 2 - Security Enhancement** | Built `core/threat_enrichment.py` with deterministic regex IOC extraction (CVE, public/private/reserved IPv4, domain, URL, MD5/SHA1/SHA256), real **1,808-entry offline CISA KEV snapshot** (`2026.11.27`), validated ATT&CK mappings, and shared PDF/DOCX/PPTX report section. | IOC macro F1 = **1.000**; KEV accuracy **0/4 -> 4/4** (including verified non-KEV negative controls); ungrounded live-lookup claims **4 -> 0**. |
-| **Enhancement 3 - Innovation Enhancement** | Built `core/citation_verifier.py` (6 defect classes: `withdrawn_id`, `invented_id`, `mislabelled_title`, `wrong_edition`, `ungrounded_kev`, HK clauses) with 3 modes (`off` \| `annotate` \| `repair`) wired across chat, streaming, orchestration, and `SecurityReport`. | Detector recall **1.000**, clean FP **0.000**; paired ablation (`off` -> `repair`): groundedness **0.371 -> 0.708**, defects **20 -> 7**, all 7 invented ATT&CK sub-techniques in `P02_v2` eliminated (`+0.02s` p50 annotate vs `+63.1s` p50 repair). |
-| **Enhancements 4 & 5 - Harness, Metrics & CI** | Built `evaluation/metrics.py` (Recall@K, macro/micro Groundedness, per-class Hallucination, IOC P/R/F1, P50/P95 Latency), unified isolated `evaluation/run_benchmark.py` (`offline`/`compile`/`live`), 300-DPI charts, and `.github/workflows/ci.yml`. | **373 passed** offline tests (0 failures); reproducible CSV/JSON/PNG outputs under `evaluation/results/`. |
+| **Enhancement 3 - Innovation Enhancement** | Built `core/citation_verifier.py` (5 defect classes: `withdrawn_id`, `invented_id`, `mislabelled_title`, `wrong_edition`, `ungrounded_kev`; invalid HK S17/G3 clauses are classified under `invented_id`) with 3 modes (`off` \| `annotate` \| `repair`) wired across chat, streaming, orchestration, and `SecurityReport`. | Detector recall **1.000**, clean FP **0.000**; paired ablation (`off` -> `repair`): groundedness **0.371 -> 0.708**, defects **20 -> 7**, all 7 invented ATT&CK sub-techniques in `P02_v2` eliminated (`+0.02s` p50 annotate vs `+63.1s` p50 repair). |
+| **Enhancements 4 & 5 - Harness, Metrics & CI** | Built `evaluation/metrics.py` (Recall@K, macro/micro Groundedness, per-class Hallucination, IOC P/R/F1, P50/P95 Latency), unified isolated `evaluation/run_benchmark.py` (`offline`/`compile`/`live`), 300-DPI charts, and `.github/workflows/ci.yml`. | **373 passed** offline tests (239 baseline + 134 new enhancement tests, 0 failures); reproducible CSV/JSON/PNG outputs under `evaluation/results/`. |
 
 ---
 
@@ -112,7 +112,7 @@ Fortis/
 |   |   |-- cisa_kev_cache.json      # Offline official CISA KEV snapshot (1,808 entries)
 |   |   `-- kev_attack_map.json      # Validated CVE/CWE -> MITRE ATT&CK map
 |   |-- threat_enrichment.py         # Deterministic IOC extraction + offline KEV/ATT&CK enrichment
-|   |-- citation_verifier.py         # 6-class citation audit + 3-mode verification/repair agent
+|   |-- citation_verifier.py         # 5-class citation audit + 3-mode verification/repair agent
 |   |-- rag.py / analysis.py         # Framework intent routing + report enrichment/audit wiring
 |   `-- reports/                     # DOCX/PPTX/PDF renderers + shared threat_intel_section.py
 |-- engine/                          # In-process llama.cpp runtime (open-weight GGUF tiers)
@@ -138,4 +138,4 @@ Fortis/
 
 ## AI Usage Transparency
 
-In accordance with COMP3010 CW2 V2 (Partnered Work `P1` and Table 11), this project clearly separates **runtime system inference** (100% local open-weight `Qwen3.5-4B-Q4_K_M.gguf` via `llama-cpp-python 0.4.8+cu124` and open-source `BAAI/bge-small-en-v1.5`) from **development assistance** (**Hermes Agent** calling the hosted **DeepSeek 4.1 Flash provider API**). Full auditable records are documented in [docs/ai\_evidence/README.md](https://github.com/Vitas-Lau/Fortis/tree/main/docs/ai_evidence/README.md).
+In accordance with COMP3010 CW2 V2 (Partnered Work `P1` and Table 11), this project clearly separates **runtime system inference** (100% local open-weight `Qwen3.5-4B-Q4_K_M.gguf` via `llama-cpp-python 0.4.8+cu124` and open-source `BAAI/bge-small-en-v1.5`) from **development assistance** (**Hermes Agent** calling the hosted **DeepSeek 4.1 Flash provider API**). Full auditable records are documented in [docs/ai_evidence/README.md](./docs/ai_evidence/README.md).
