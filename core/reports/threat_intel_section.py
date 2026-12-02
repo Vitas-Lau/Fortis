@@ -26,10 +26,19 @@ def catalog_line(summary) -> str:
 
 def ioc_line(summary) -> str:
     counts = getattr(summary, "ioc_counts", None) or {}
-    order = [("cves", "CVE"), ("ipv4", "IPv4"), ("domains", "domain"),
-             ("urls", "URL"), ("hashes", "hash")]
-    parts = [f"{counts.get(k, 0)} {label}" + ("es" if label == "hash" and counts.get(k, 0) != 1 else "s")
-             for k, label in order if counts.get(k, 0)]
+    # (key, singular, plural) so count 1 reads "1 CVE" and "1 hash", not
+    # "1 CVEs"/"1 hashs".
+    order = [("cves", "CVE", "CVEs"),
+             ("ipv4", "IPv4 address", "IPv4 addresses"),
+             ("domains", "domain", "domains"),
+             ("urls", "URL", "URLs"),
+             ("hashes", "hash", "hashes")]
+    parts = []
+    for key, singular, plural in order:
+        n = counts.get(key, 0)
+        if not n:
+            continue
+        parts.append(f"{n} {singular if n == 1 else plural}")
     return "Extracted indicators: " + (", ".join(parts) if parts else "none")
 
 

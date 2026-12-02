@@ -1,0 +1,210 @@
+{
+  "ran_at": "2026-12-02T01:54:47.275506+00:00",
+  "mode": "compile",
+  "hk_embedding_source": "sentence-transformers",
+  "sections": {
+    "hk_compliance": [
+      {
+        "metric": "HK framework corpora shipped",
+        "stage2_baseline": 0,
+        "stage3_enhanced": 2,
+        "unit": "corpora"
+      },
+      {
+        "metric": "HK controls in corpus",
+        "stage2_baseline": 0,
+        "stage3_enhanced": 105,
+        "unit": "controls"
+      },
+      {
+        "metric": "HK Recall@4 (routing OFF)",
+        "stage2_baseline": null,
+        "stage3_enhanced": 0.6111,
+        "unit": "ratio"
+      },
+      {
+        "metric": "HK Recall@4 (routing ON)",
+        "stage2_baseline": null,
+        "stage3_enhanced": 0.6389,
+        "unit": "ratio"
+      },
+      {
+        "metric": "HK Recall@8 (routing ON)",
+        "stage2_baseline": null,
+        "stage3_enhanced": 0.6944,
+        "unit": "ratio"
+      },
+      {
+        "metric": "P01 valid S17/G3 citations",
+        "stage2_baseline": 0,
+        "stage3_enhanced": 2,
+        "unit": "citations"
+      }
+    ],
+    "kev_ioc": [
+      {
+        "metric": "KEV classification accuracy (P02)",
+        "stage2_baseline": 0.0,
+        "stage3_enhanced": 1.0,
+        "unit": "ratio"
+      },
+      {
+        "metric": "Ungrounded KEV assertions",
+        "stage2_baseline": 4,
+        "stage3_enhanced": 0,
+        "unit": "count"
+      },
+      {
+        "metric": "IOC macro F1",
+        "stage2_baseline": null,
+        "stage3_enhanced": 1.0,
+        "unit": "ratio"
+      },
+      {
+        "metric": "Offline KEV catalog entries",
+        "stage2_baseline": 0,
+        "stage3_enhanced": 1808,
+        "unit": "entries"
+      }
+    ],
+    "citation_groundedness": [
+      {
+        "metric": "Stage 2 defective replies (7/8, no verifier, Step 2.1)",
+        "unit": "ratio",
+        "stage2_baseline": 0.875,
+        "stage3_enhanced": null
+      },
+      {
+        "metric": "Paired-test defective replies pre-verifier (3/3)",
+        "unit": "ratio",
+        "stage2_baseline": null,
+        "stage3_enhanced": 1.0
+      },
+      {
+        "metric": "Paired-test defective replies post-repair (3/3)",
+        "unit": "ratio",
+        "stage2_baseline": null,
+        "stage3_enhanced": 1.0
+      },
+      {
+        "metric": "Groundedness (verifier=off, macro)",
+        "unit": "ratio",
+        "stage2_baseline": null,
+        "stage3_enhanced": 0.3714
+      },
+      {
+        "metric": "Defective replies (verifier=off)",
+        "unit": "ratio",
+        "stage2_baseline": null,
+        "stage3_enhanced": 1.0
+      },
+      {
+        "metric": "Total defects (verifier=off)",
+        "unit": "count",
+        "stage2_baseline": null,
+        "stage3_enhanced": 20
+      },
+      {
+        "metric": "Groundedness (verifier=annotate, macro)",
+        "unit": "ratio",
+        "stage2_baseline": null,
+        "stage3_enhanced": 0.3714
+      },
+      {
+        "metric": "Defective replies (verifier=annotate)",
+        "unit": "ratio",
+        "stage2_baseline": null,
+        "stage3_enhanced": 1.0
+      },
+      {
+        "metric": "Total defects (verifier=annotate)",
+        "unit": "count",
+        "stage2_baseline": null,
+        "stage3_enhanced": 20
+      },
+      {
+        "metric": "Groundedness (verifier=repair, macro)",
+        "unit": "ratio",
+        "stage2_baseline": null,
+        "stage3_enhanced": 0.7083
+      },
+      {
+        "metric": "Defective replies (verifier=repair)",
+        "unit": "ratio",
+        "stage2_baseline": null,
+        "stage3_enhanced": 1.0
+      },
+      {
+        "metric": "Total defects (verifier=repair)",
+        "unit": "count",
+        "stage2_baseline": null,
+        "stage3_enhanced": 7
+      }
+    ],
+    "latency": [
+      {
+        "metric": "Stage 2 chat latency p50",
+        "stage2_baseline": 54.39,
+        "stage3_enhanced": null,
+        "unit": "seconds"
+      },
+      {
+        "metric": "Stage 2 chat latency p95",
+        "stage2_baseline": 68.58,
+        "stage3_enhanced": null,
+        "unit": "seconds"
+      },
+      {
+        "metric": "Verifier added latency p50 (off)",
+        "unit": "seconds",
+        "stage2_baseline": 0.0,
+        "stage3_enhanced": 0.0
+      },
+      {
+        "metric": "Verifier added latency p95 (off)",
+        "unit": "seconds",
+        "stage2_baseline": 0.0,
+        "stage3_enhanced": 0.0
+      },
+      {
+        "metric": "Verifier added latency p50 (annotate)",
+        "unit": "seconds",
+        "stage2_baseline": 0.0,
+        "stage3_enhanced": 0.02
+      },
+      {
+        "metric": "Verifier added latency p95 (annotate)",
+        "unit": "seconds",
+        "stage2_baseline": 0.0,
+        "stage3_enhanced": 0.053
+      },
+      {
+        "metric": "Verifier added latency p50 (repair)",
+        "unit": "seconds",
+        "stage2_baseline": 0.0,
+        "stage3_enhanced": 63.0732
+      },
+      {
+        "metric": "Verifier added latency p95 (repair)",
+        "unit": "seconds",
+        "stage2_baseline": 0.0,
+        "stage3_enhanced": 66.368
+      }
+    ]
+  },
+  "sources": {
+    "offline_benchmark": "D:\\SynologyDrive\\LYN\\Project\\COMP3010HK CW2\\Fortis\\evaluation\\results\\offline_benchmark.json",
+    "paired_verifier": "D:\\SynologyDrive\\LYN\\Project\\COMP3010HK CW2\\Fortis\\evaluation\\step3_verifier_paired.json",
+    "p01": "D:\\SynologyDrive\\LYN\\Project\\COMP3010HK CW2\\Fortis\\evaluation\\step3_p01_verification.json",
+    "p02": "D:\\SynologyDrive\\LYN\\Project\\COMP3010HK CW2\\Fortis\\evaluation\\step3_p02_verification.json",
+    "hk_ablation": "D:\\SynologyDrive\\LYN\\Project\\COMP3010HK CW2\\Fortis\\evaluation\\hk_retrieval_ablation.json",
+    "baseline_csv": "D:\\SynologyDrive\\LYN\\Project\\COMP3010HK CW2\\Fortis\\evaluation\\baseline_results.csv"
+  },
+  "stage2_p01_present": true,
+  "stage3_p02_grounded": false,
+  "charts": [
+    "D:\\SynologyDrive\\LYN\\Project\\COMP3010HK CW2\\Fortis\\evaluation\\results\\chart1_before_vs_after_capability.png",
+    "D:\\SynologyDrive\\LYN\\Project\\COMP3010HK CW2\\Fortis\\evaluation\\results\\chart2_verifier_paired_tradeoff.png",
+    "D:\\SynologyDrive\\LYN\\Project\\COMP3010HK CW2\\Fortis\\evaluation\\results\\chart3_hk_retrieval_ablation.png"
+  ]
+}

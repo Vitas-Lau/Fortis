@@ -1,0 +1,31 @@
+section,metric,stage2_baseline,stage3_enhanced,unit
+hk_compliance,HK framework corpora shipped,0,2,corpora
+hk_compliance,HK controls in corpus,0,105,controls
+hk_compliance,HK Recall@4 (routing OFF),,0.6111,ratio
+hk_compliance,HK Recall@4 (routing ON),,0.6389,ratio
+hk_compliance,HK Recall@8 (routing ON),,0.6944,ratio
+hk_compliance,P01 valid S17/G3 citations,0,2,citations
+kev_ioc,KEV classification accuracy (P02),0.0,1.0,ratio
+kev_ioc,Ungrounded KEV assertions,4,0,count
+kev_ioc,IOC macro F1,,1.0,ratio
+kev_ioc,Offline KEV catalog entries,0,1808,entries
+citation_groundedness,"Stage 2 defective replies (7/8, no verifier, Step 2.1)",0.875,,ratio
+citation_groundedness,Paired-test defective replies pre-verifier (3/3),,1.0,ratio
+citation_groundedness,Paired-test defective replies post-repair (3/3),,1.0,ratio
+citation_groundedness,"Groundedness (verifier=off, macro)",,0.3714,ratio
+citation_groundedness,Defective replies (verifier=off),,1.0,ratio
+citation_groundedness,Total defects (verifier=off),,20,count
+citation_groundedness,"Groundedness (verifier=annotate, macro)",,0.3714,ratio
+citation_groundedness,Defective replies (verifier=annotate),,1.0,ratio
+citation_groundedness,Total defects (verifier=annotate),,20,count
+citation_groundedness,"Groundedness (verifier=repair, macro)",,0.7083,ratio
+citation_groundedness,Defective replies (verifier=repair),,1.0,ratio
+citation_groundedness,Total defects (verifier=repair),,7,count
+latency,Stage 2 chat latency p50,54.39,,seconds
+latency,Stage 2 chat latency p95,68.58,,seconds
+latency,Verifier added latency p50 (off),0.0,0.0,seconds
+latency,Verifier added latency p95 (off),0.0,0.0,seconds
+latency,Verifier added latency p50 (annotate),0.0,0.02,seconds
+latency,Verifier added latency p95 (annotate),0.0,0.053,seconds
+latency,Verifier added latency p50 (repair),0.0,63.0732,seconds
+latency,Verifier added latency p95 (repair),0.0,66.368,seconds

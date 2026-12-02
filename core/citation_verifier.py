@@ -295,28 +295,21 @@ def audit_text(text: str, query: str = "", context_text: str = "") -> Dict:
         note(f"OWASP {token}")
         # The corpus ships one edition. An id from another edition is an edition
         # problem, not an invention, so it must be classified by edition context.
-        if token in owasp_ids:
-            if wants_2025 and year != "2025":
-                defects.append(_defect(
-                    "wrong_edition", f"OWASP {token}",
-                    f"the question asked for OWASP Top 10:2025 but a {year} id was cited",
-                    "cite the OWASP Top 10:2025 id (e.g. A01:2025 Broken Access Control)"))
-            elif wants_2021 and year != "2021":
-                defects.append(_defect(
-                    "wrong_edition", f"OWASP {token}",
-                    f"the question asked for OWASP Top 10:2021 but a {year} id was cited",
-                    "cite the OWASP Top 10:2021 id"))
-        elif wants_2025 and year != "2025":
+        # Whether the token is in the local corpus or not, the edition test is the
+        # same, so the check is done once instead of duplicated per branch.
+        requested = None
+        if wants_2025:
+            requested = "2025"
+        elif wants_2021:
+            requested = "2021"
+
+        if requested and year != requested:
+            present = " (A01:2025 - A10:2025 are in the local corpus)" if requested == "2025" else ""
             defects.append(_defect(
                 "wrong_edition", f"OWASP {token}",
-                f"the question asked for OWASP Top 10:2025 but a {year} edition id was cited",
-                "cite the OWASP Top 10:2025 id (A01:2025 - A10:2025 are in the local corpus)"))
-        elif wants_2021 and year != "2021":
-            defects.append(_defect(
-                "wrong_edition", f"OWASP {token}",
-                f"the question asked for OWASP Top 10:2021 but a {year} edition id was cited",
-                "cite the OWASP Top 10:2021 id"))
-        else:
+                f"the question asked for OWASP Top 10:{requested} but a {year} edition id was cited",
+                f"cite the OWASP Top 10:{requested} id{present}"))
+        elif token not in owasp_ids:
             defects.append(_defect(
                 "invented_id", f"OWASP {token}",
                 f"{token} is not in the loaded OWASP Top 10 corpus",

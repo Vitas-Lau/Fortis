@@ -1,0 +1,13 @@
+[09:52:36] offline benchmark (embedding=sentence-transformers)
+[09:52:36]   1/3 HK retrieval ablation ...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+CUDA embedding model load failed (cuda); falling back to CPU
+Traceback (most recent call last):
+  [Previous line repeated 1 more time]
+[09:53:39]       OFF@4=0.611 ON@4=0.639
+[09:53:39]   2/3 IOC / KEV classification ...
+[09:53:39]       macro F1=1.000 KEV acc=1.000
+[09:53:39]   3/3 citation verifier accuracy ...
+[09:53:40]       defect recall=1.000 FP=0.000
+[09:53:40]   wrote D:\SynologyDrive\LYN\Project\COMP3010HK CW2\Fortis\evaluation\results\offline_benchmark.json
+[09:53:40]   wrote D:\SynologyDrive\LYN\Project\COMP3010HK CW2\Fortis\evaluation\results\offline_benchmark.csv

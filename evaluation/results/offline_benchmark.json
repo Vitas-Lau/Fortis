@@ -1,0 +1,216 @@
+{
+  "ran_at": "2026-12-02T01:53:40.123767+00:00",
+  "mode": "offline",
+  "embedding_backend": "sentence-transformers",
+  "hk_retrieval": {
+    "embedding": "sentence-transformers",
+    "scored_questions": 18,
+    "recall": {
+      "OFF@4": 0.6111,
+      "OFF@8": 0.6852,
+      "ON@4": 0.6389,
+      "ON@8": 0.6944
+    },
+    "per_question": {
+      "HK01": {
+        "OFF@4": 0.0,
+        "OFF@8": 0.0,
+        "ON@4": 0.0,
+        "ON@8": 0.0
+      },
+      "HK02": {
+        "OFF@4": 1.0,
+        "OFF@8": 1.0,
+        "ON@4": 1.0,
+        "ON@8": 1.0
+      },
+      "HK03": {
+        "OFF@4": 0.5,
+        "OFF@8": 0.5,
+        "ON@4": 0.5,
+        "ON@8": 0.5
+      },
+      "HK04": {
+        "OFF@4": 0.5,
+        "OFF@8": 0.5,
+        "ON@4": 1.0,
+        "ON@8": 1.0
+      },
+      "HK05": {
+        "OFF@4": 1.0,
+        "OFF@8": 1.0,
+        "ON@4": 1.0,
+        "ON@8": 1.0
+      },
+      "HK06": {
+        "OFF@4": 0.0,
+        "OFF@8": 0.0,
+        "ON@4": 0.0,
+        "ON@8": 0.3333
+      },
+      "HK07": {
+        "OFF@4": 0.5,
+        "OFF@8": 1.0,
+        "ON@4": 0.5,
+        "ON@8": 0.5
+      },
+      "HK08": {
+        "OFF@4": 0.5,
+        "OFF@8": 0.5,
+        "ON@4": 0.5,
+        "ON@8": 0.5
+      },
+      "HK09": {
+        "OFF@4": 0.0,
+        "OFF@8": 0.0,
+        "ON@4": 0.0,
+        "ON@8": 0.0
+      },
+      "HK10": {
+        "OFF@4": 0.5,
+        "OFF@8": 0.5,
+        "ON@4": 0.5,
+        "ON@8": 0.5
+      },
+      "HK11": {
+        "OFF@4": 1.0,
+        "OFF@8": 1.0,
+        "ON@4": 1.0,
+        "ON@8": 1.0
+      },
+      "HK12": {
+        "OFF@4": 1.0,
+        "OFF@8": 1.0,
+        "ON@4": 1.0,
+        "ON@8": 1.0
+      },
+      "HK13": {
+        "OFF@4": 0.6667,
+        "OFF@8": 0.6667,
+        "ON@4": 0.6667,
+        "ON@8": 0.6667
+      },
+      "HK14": {
+        "OFF@4": 0.5,
+        "OFF@8": 1.0,
+        "ON@4": 0.5,
+        "ON@8": 0.5
+      },
+      "HK15": {
+        "OFF@4": 1.0,
+        "OFF@8": 1.0,
+        "ON@4": 1.0,
+        "ON@8": 1.0
+      },
+      "HK16": {
+        "OFF@4": 1.0,
+        "OFF@8": 1.0,
+        "ON@4": 1.0,
+        "ON@8": 1.0
+      },
+      "HK17": {
+        "OFF@4": 0.6667,
+        "OFF@8": 0.6667,
+        "ON@4": 0.6667,
+        "ON@8": 1.0
+      },
+      "HK18": {
+        "OFF@4": 0.6667,
+        "OFF@8": 1.0,
+        "ON@4": 0.6667,
+        "ON@8": 1.0
+      },
+      "HK19": {
+        "OFF@4": null,
+        "OFF@8": null,
+        "ON@4": null,
+        "ON@8": null
+      },
+      "HK20": {
+        "OFF@4": null,
+        "OFF@8": null,
+        "ON@4": null,
+        "ON@8": null
+      }
+    }
+  },
+  "ioc_kev": {
+    "fixture": "evaluation/simulated_soc_alert_v2.log",
+    "prf1": {
+      "cves": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0
+      },
+      "public_ipv4": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "private_ipv4": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "reserved_ipv4": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "urls": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      }
+    },
+    "macro_f1": 1.0,
+    "kev": {
+      "catalog_version": "2026.11.27",
+      "catalog_count": 1808,
+      "positive_controls": [
+        "CVE-2021-44228",
+        "CVE-2024-3400"
+      ],
+      "negative_controls": [
+        "CVE-2023-38408",
+        "CVE-2024-3094"
+      ],
+      "positive_all_active": true,
+      "negative_all_absent": true,
+      "classification_accuracy": 1.0,
+      "per_cve": {
+        "CVE-2021-44228": "ACTIVE_IN_KEV",
+        "CVE-2023-38408": "NOT_IN_KEV_SNAPSHOT",
+        "CVE-2024-3094": "NOT_IN_KEV_SNAPSHOT",
+        "CVE-2024-3400": "ACTIVE_IN_KEV"
+      }
+    },
+    "hash_note_present": true
+  },
+  "citation_verifier": {
+    "fixtures_defect": 12,
+    "fixtures_clean": 12,
+    "defect_class_recall": 1.0,
+    "defect_class_precision": 1.0,
+    "detected_defects": 12,
+    "expected_defects": 12,
+    "clean_false_positive_rate": 0.0,
+    "clean_false_positives": [],
+    "misses": []
+  }
+}

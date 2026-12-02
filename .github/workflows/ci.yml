@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  offline-regression:
+    name: Offline regression (Python 3.13)
+    runs-on: ubuntu-latest
+    env:
+      # Deterministic pseudo-embeddings: the offline suite never calls a model,
+      # so tests and the benchmark must not download weights or need a GPU.
+      EMBEDDING_BACKEND: hash-stub
+      PYTHONUNBUFFERED: "1"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+
+      # llama-cpp-python is deliberately not installed: conftest.py stubs the LLM,
+      # and its wheels are large and platform-specific. Everything the offline
+      # suite and --mode offline touch comes from requirements-dev.txt.
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: Run offline test suite
+        run: python -m pytest desktop/tests/ -q --basetemp .pytest-tmp
+
+      - name: Run offline benchmark
+        run: python evaluation/run_benchmark.py --mode offline --embedding-backend hash-stub
+
+      - name: Show benchmark summary
+        run: |
+          echo "--- offline_benchmark.csv ---"
+          cat evaluation/results/offline_benchmark.csv
+
+      - name: Upload benchmark artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: offline-benchmark
+          path: |
+            evaluation/results/offline_benchmark.json
+            evaluation/results/offline_benchmark.csv
+          if-no-files-found: warn
