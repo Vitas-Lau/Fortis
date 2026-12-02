@@ -2,7 +2,7 @@
 
 **Implemented:** 2026-12-01 · Fortis · Python 3.13 · Windows 11
 **Baseline this addresses:** Stage 2 measured 7/8 (87.5%) Step 2.1 chat tests and
-9/10 total chat tests carrying citation defects, plus `NO_CITATION_VERIFIER` —
+8/10 total chat tests carrying citation defects, plus `NO_CITATION_VERIFIER` —
 nothing in the 239-test suite graded answer quality. Enhancement 2 closed KEV
 fabrication but left P02_v2 free-associating unverified ATT&CK sub-techniques.
 
